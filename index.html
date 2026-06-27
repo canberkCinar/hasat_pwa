@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1b5e20">
+<title>Çınar Hasat Programı</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIsOHxLFuYXIgSGFzYXQgUHJvZ3JhbcSxIiwKICAic2hvcnRfbmFtZSI6ICJIYXNhdCIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMWI1ZTIwIiwKICAidGhlbWVfY29sb3IiOiAiIzFiNWUyMCIsCiAgImljb25zIjogW3sKICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0kxTVRJaUlHaGxhV2RvZEQwaU5URXlJajQ4Y21WamRDQjNhV1IwYUQwaU5URXlJaUJvWldsbmFIUTlJalV4TWlJZ1ptbHNiRDBpSXpGaU5XVXlNQ0l2UGp4MFpYaDBJSGc5SWpJMU5pSWdlVDBpTXpJd0lpQm1iMjUwTFhOcGVtVTlJakkxTmlJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSWdabWxzYkQwaUkyWm1aaUlnWm05dWRDMW1ZVzFwYkhrOUluTmhibk10YzJWeWFXWWlQdUtMcER3dmRHVjRkRDQ4TDNOMlp6ND0iLAogICAgInNpemVzIjogIjUxMng1MTIiLAogICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICB9XQp9">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f0f2f0; color:#1a1a1a; padding-bottom:78px; }
+  header { background:#1b5e20; color:#fff; padding:14px 16px; position:sticky; top:0; z-index:10; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  header h1 { font-size:17px; font-weight:600; }
+  header .date { font-size:12px; opacity:.85; margin-top:2px; }
+  .container { padding:16px; max-width:680px; margin:0 auto; }
+  .card { background:#fff; border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  label { display:block; font-size:13px; font-weight:600; color:#555; margin-bottom:6px; margin-top:12px; }
+  label:first-child { margin-top:0; }
+  input, select { width:100%; padding:13px; border:1.5px solid #ddd; border-radius:10px; font-size:16px; background:#fafafa; }
+  input:focus, select:focus { outline:none; border-color:#1b5e20; background:#fff; }
+  .btn { width:100%; padding:15px; background:#1b5e20; color:#fff; border:none; border-radius:10px; font-size:16px; font-weight:600; margin-top:16px; cursor:pointer; }
+  .btn:active { background:#144618; }
+  .row-add { display:flex; gap:8px; }
+  .row-add input { flex:1; }
+  .row-add button { width:auto; padding:13px 20px; margin-top:0; background:#1b5e20; color:#fff; border:none; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; }
+  .entry { display:flex; justify-content:space-between; align-items:center; padding:13px 14px; background:#fff; border-radius:12px; margin-bottom:9px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .entry-info { flex:1; min-width:0; }
+  .entry-info .top { font-weight:600; font-size:15px; }
+  .entry-info .sub { font-size:13px; color:#666; margin-top:3px; }
+  .entry-info .meta { font-size:12px; color:#999; margin-top:2px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:20px; display:inline-block; margin-left:6px; }
+  .badge-agac { background:#ffe0b2; color:#b35900; }
+  .badge-fidan { background:#c8e6c9; color:#1b5e20; }
+  .del { background:#fde8e8; border:none; color:#d32f2f; font-size:18px; padding:9px 12px; border-radius:9px; cursor:pointer; flex-shrink:0; }
+  .del:active { background:#f8c9c9; }
+  .counter { background:#1b5e20; color:#fff; font-weight:700; font-size:18px; min-width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .counter.zero { background:#c8e6c9; color:#1b5e20; }
+  .section-title { font-size:14px; font-weight:700; color:#444; margin:18px 0 10px 2px; }
+  .section-title:first-child { margin-top:0; }
+  .tabs { display:flex; background:#fff; border-top:1px solid #e5e5e5; position:fixed; bottom:0; left:0; right:0; z-index:10; }
+  .tab { flex:1; padding:9px 1px; text-align:center; font-size:9.5px; color:#999; cursor:pointer; }
+  .tab.active { color:#1b5e20; font-weight:600; }
+  .tab .ico { font-size:19px; display:block; margin-bottom:1px; }
+  .empty { text-align:center; color:#999; padding:30px 20px; font-size:14px; }
+  .hidden { display:none; }
+  .hint { font-size:12px; color:#888; margin-top:8px; line-height:1.4; }
+  table.prog { width:100%; border-collapse:collapse; font-size:14px; }
+  table.prog th { background:#1b5e20; color:#fff; font-size:12px; font-weight:600; padding:10px 8px; text-align:left; }
+  table.prog td { padding:11px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+  table.prog tr:last-child td { border-bottom:none; }
+  table.prog tr:nth-child(even) td { background:#fafafa; }
+  table.prog .tip-agac { color:#b35900; font-weight:600; font-size:11px; }
+  table.prog .tip-fidan { color:#1b5e20; font-weight:600; font-size:11px; }
+  .landing-empty { text-align:center; padding:60px 24px; }
+  .landing-empty .big { font-size:46px; margin-bottom:12px; }
+  .landing-empty .t1 { font-size:17px; font-weight:600; color:#555; }
+  .landing-empty .t2 { font-size:14px; color:#999; margin-top:6px; }
+  .gostertarih { font-size:13px; color:#777; margin-bottom:10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍊 Çınar Hasat Programı</h1>
+  <div class="date" id="todayDate"></div>
+</header>
+
+<div class="container">
+
+  <div id="view-goster">
+    <div class="gostertarih" id="gosterTarih"></div>
+    <div id="gosterIcerik"></div>
+  </div>
+
+  <div id="view-program" class="hidden">
+    <div class="card">
+      <div class="section-title">Yeni Hasat Programı</div>
+      <label>Tarih</label>
+      <input type="date" id="p-tarih">
+      <label>Müstahsil</label>
+      <select id="p-mustahsil"></select>
+      <label>Ürün Cinsi</label>
+      <select id="p-urun"></select>
+      <label>Çavuş</label>
+      <select id="p-cavus"></select>
+      <label>Kamyon</label>
+      <select id="p-kamyon"></select>
+      <label>Ağaç Tipi</label>
+      <select id="p-agactipi">
+        <option value="Ağaç">Ağaç (zor)</option>
+        <option value="Fidan">Fidan (kolay)</option>
+      </select>
+      <button class="btn" id="btnKaydet">Programı Kaydet</button>
+      <div class="hint">"Ağaç" seçilirse o gün çavuşun sayacı +1 olur. "Fidan" seçilirse sayaç sıfırlanır.</div>
+    </div>
+    <div class="section-title">Tüm Programlar</div>
+    <div id="liste-program"></div>
+  </div>
+
+  <div id="view-mustahsil" class="hidden">
+    <div class="card">
+      <div class="section-title">Müstahsil Ekle</div>
+      <div class="row-add">
+        <input type="text" id="add-mustahsil" placeholder="Müstahsil adı">
+        <button data-ekle="mustahsil">Ekle</button>
+      </div>
+    </div>
+    <div class="section-title">Müstahsiller</div>
+    <div id="liste-mustahsil"></div>
+  </div>
+
+  <div id="view-urun" class="hidden">
+    <div class="card">
+      <div class="section-title">Ürün Cinsi Ekle</div>
+      <div class="row-add">
+        <input type="text" id="add-urun" placeholder="Ürün cinsi">
+        <button data-ekle="urun">Ekle</button>
+      </div>
+    </div>
+    <div class="section-title">Ürün Cinsleri</div>
+    <div id="liste-urun"></div>
+  </div>
+
+  <div id="view-cavus" class="hidden">
+    <div class="card">
+      <div class="section-title">Çavuş Ekle</div>
+      <div class="row-add">
+        <input type="text" id="add-cavus" placeholder="Çavuş adı">
+        <button data-ekle="cavus">Ekle</button>
+      </div>
+      <div class="hint">Sağdaki sayı = çavuşun üst üste kaç gün ağaç (zor) hasadına gittiği. Fidan kestiği gün sıfırlanır.</div>
+    </div>
+    <div class="section-title">Çavuşlar · Ağaç Hasat Sayacı</div>
+    <div id="liste-cavus"></div>
+  </div>
+
+  <div id="view-kamyon" class="hidden">
+    <div class="card">
+      <div class="section-title">Kamyon Ekle</div>
+      <div class="row-add">
+        <input type="text" id="add-kamyon" placeholder="Plaka / şoför">
+        <button data-ekle="kamyon">Ekle</button>
+      </div>
+    </div>
+    <div class="section-title">Kamyonlar</div>
+    <div id="liste-kamyon"></div>
+  </div>
+
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="goster"><span class="ico">📋</span>Göster</div>
+  <div class="tab" data-tab="program"><span class="ico">➕</span>Ekle</div>
+  <div class="tab" data-tab="mustahsil"><span class="ico">👨‍🌾</span>Müstahsil</div>
+  <div class="tab" data-tab="urun"><span class="ico">🍋</span>Ürün</div>
+  <div class="tab" data-tab="cavus"><span class="ico">🧑‍🔧</span>Çavuş</div>
+  <div class="tab" data-tab="kamyon"><span class="ico">🚛</span>Kamyon</div>
+</div>
+
+<script>
+function bugun(){ return new Date().toISOString().split('T')[0]; }
+function al(key){ return JSON.parse(localStorage.getItem(key)||'[]'); }
+function yaz(key,arr){ localStorage.setItem(key,JSON.stringify(arr)); }
+function sayaclar(){ return JSON.parse(localStorage.getItem('sayaclar')||'{}'); }
+function sayaclarYaz(o){ localStorage.setItem('sayaclar',JSON.stringify(o)); }
+
+const LISTELER = ['mustahsil','urun','cavus','kamyon'];
+
+document.getElementById('p-tarih').value = bugun();
+document.getElementById('todayDate').textContent =
+  new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+// ---------- Liste ekle ----------
+function ekle(tip){
+  const inp = document.getElementById('add-'+tip);
+  const ad = inp.value.trim();
+  if(!ad){ alert('İsim giriniz.'); return; }
+  const arr = al('list-'+tip);
+  if(arr.some(function(x){return x.ad.toLowerCase()===ad.toLowerCase();})){ alert('Bu kayıt zaten var.'); return; }
+  arr.push({id:Date.now(), ad:ad});
+  yaz('list-'+tip,arr);
+  inp.value='';
+  listeCiz(tip);
+  dropdownlariDoldur();
+}
+
+function silListe(tip,id){
+  if(!confirm('Silmek istiyor musunuz?')) return;
+  yaz('list-'+tip, al('list-'+tip).filter(function(x){return x.id!==id;}));
+  if(tip==='cavus'){ const s=sayaclar(); delete s[id]; sayaclarYaz(s); }
+  listeCiz(tip);
+  dropdownlariDoldur();
+}
+
+function listeCiz(tip){
+  const arr = al('list-'+tip);
+  const el = document.getElementById('liste-'+tip);
+  if(arr.length===0){ el.innerHTML='<div class="empty">Henüz kayıt yok.</div>'; return; }
+  if(tip==='cavus'){
+    const s = sayaclar();
+    el.innerHTML = arr.map(function(x){
+      const c = s[x.id]||0;
+      return '<div class="entry">'
+        +'<div class="counter '+(c===0?'zero':'')+'">'+c+'</div>'
+        +'<div class="entry-info" style="margin-left:12px">'
+        +'<div class="top">'+x.ad+'</div>'
+        +'<div class="sub">'+(c===0?'Sayaç sıfır (son kesim fidan/yok)':c+' gündür üst üste ağaç hasadı')+'</div>'
+        +'</div>'
+        +'<button class="del" data-sil-tip="cavus" data-sil-id="'+x.id+'">🗑 Sil</button>'
+        +'</div>';
+    }).join('');
+  } else {
+    el.innerHTML = arr.map(function(x){
+      return '<div class="entry"><div class="entry-info"><div class="top">'+x.ad+'</div></div>'
+        +'<button class="del" data-sil-tip="'+tip+'" data-sil-id="'+x.id+'">🗑 Sil</button></div>';
+    }).join('');
+  }
+}
+
+function dropdownlariDoldur(){
+  const eslesme = {mustahsil:'p-mustahsil', urun:'p-urun', cavus:'p-cavus', kamyon:'p-kamyon'};
+  for(const tip in eslesme){
+    const sel = document.getElementById(eslesme[tip]);
+    const onceki = sel.value;
+    const arr = al('list-'+tip);
+    sel.innerHTML = '<option value="">Seçiniz...</option>' +
+      arr.map(function(x){ return '<option value="'+x.id+'">'+x.ad+'</option>'; }).join('');
+    if(onceki) sel.value = onceki;
+  }
+}
+
+function ayniGunAgacVar(cavusId,tarih){
+  return al('programlar').some(function(p){ return p.cavusId===cavusId && p.tarih===tarih && p.agacTipi==='Ağaç'; });
+}
+
+function programKaydet(){
+  const tarih = document.getElementById('p-tarih').value;
+  const mId = document.getElementById('p-mustahsil').value;
+  const uId = document.getElementById('p-urun').value;
+  const cId = document.getElementById('p-cavus').value;
+  const kId = document.getElementById('p-kamyon').value;
+  const agacTipi = document.getElementById('p-agactipi').value;
+  if(!tarih || !mId || !uId || !cId || !kId){ alert('Tüm alanları seçiniz.'); return; }
+  const ad = function(tip,id){ const x=al('list-'+tip).find(function(y){return y.id==id;}); return x?x.ad:'—'; };
+  const s = sayaclar();
+  const cavusIdNum = parseInt(cId);
+  if(agacTipi==='Fidan'){ s[cavusIdNum] = 0; }
+  else { if(!ayniGunAgacVar(cavusIdNum,tarih)){ s[cavusIdNum] = (s[cavusIdNum]||0) + 1; } }
+  sayaclarYaz(s);
+  const prog = { id: Date.now(), tarih: tarih, cavusId: cavusIdNum,
+    mustahsil: ad('mustahsil',mId), urun: ad('urun',uId),
+    cavus: ad('cavus',cId), kamyon: ad('kamyon',kId), agacTipi: agacTipi };
+  const arr = al('programlar'); arr.unshift(prog); yaz('programlar',arr);
+  alert('Program kaydedildi ✓');
+  programListele(); gosterCiz();
+}
+
+function silProgram(id){
+  if(!confirm('Bu programı silmek istiyor musunuz?\n(Not: sayaç otomatik geri alınmaz)')) return;
+  yaz('programlar', al('programlar').filter(function(p){return p.id!==id;}));
+  programListele(); gosterCiz();
+}
+
+function programListele(){
+  const arr = al('programlar');
+  const el = document.getElementById('liste-program');
+  if(arr.length===0){ el.innerHTML='<div class="empty">Henüz program yok.</div>'; return; }
+  el.innerHTML = arr.map(function(p){
+    return '<div class="entry"><div class="entry-info">'
+      +'<div class="top">'+p.mustahsil+' · '+p.urun
+      +' <span class="badge '+(p.agacTipi==='Ağaç'?'badge-agac':'badge-fidan')+'">'+p.agacTipi+'</span></div>'
+      +'<div class="sub">Çavuş: '+p.cavus+' · Kamyon: '+p.kamyon+'</div>'
+      +'<div class="meta">'+new Date(p.tarih).toLocaleDateString('tr-TR')+'</div>'
+      +'</div><button class="del" data-sil-prog="'+p.id+'">🗑 Sil</button></div>';
+  }).join('');
+}
+
+function gosterCiz(){
+  const today = bugun();
+  document.getElementById('gosterTarih').textContent =
+    'Günün Programı — ' + new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  const bugunkuler = al('programlar').filter(function(p){ return p.tarih===today; });
+  const el = document.getElementById('gosterIcerik');
+  if(bugunkuler.length===0){
+    el.innerHTML = '<div class="card"><div class="landing-empty">'
+      +'<div class="big">🌅</div><div class="t1">Henüz günün programı yapılmadı</div>'
+      +'<div class="t2">"Ekle" sekmesinden program oluşturun</div></div></div>';
+    return;
+  }
+  bugunkuler.sort(function(a,b){ return a.id-b.id; });
+  let rows = bugunkuler.map(function(p){
+    return '<tr><td>'+p.mustahsil+'</td><td>'+p.urun+'</td><td>'+p.cavus+'</td><td>'+p.kamyon+'</td>'
+      +'<td class="'+(p.agacTipi==='Ağaç'?'tip-agac':'tip-fidan')+'">'+p.agacTipi+'</td></tr>';
+  }).join('');
+  el.innerHTML = '<div class="card" style="padding:0;overflow:hidden">'
+    +'<table class="prog"><thead><tr><th>Müstahsil</th><th>Cins</th><th>Çavuş</th><th>Plaka</th><th>Tip</th></tr></thead>'
+    +'<tbody>'+rows+'</tbody></table></div>';
+}
+
+function goster(v){
+  const tumu = ['goster','program'].concat(LISTELER);
+  tumu.forEach(function(t){
+    document.getElementById('view-'+t).classList.toggle('hidden', t!==v);
+  });
+  document.querySelectorAll('.tab').forEach(function(tb){
+    tb.classList.toggle('active', tb.getAttribute('data-tab')===v);
+  });
+  if(v==='goster'){ gosterCiz(); }
+  else if(v==='program'){ dropdownlariDoldur(); programListele(); }
+  else listeCiz(v);
+}
+
+// ---------- TEK MERKEZİ TIKLAMA YÖNETİCİSİ (event delegation) ----------
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-tab]');
+  if(t){ goster(t.getAttribute('data-tab')); return; }
+
+  const sil = e.target.closest('[data-sil-id]');
+  if(sil){ silListe(sil.getAttribute('data-sil-tip'), parseInt(sil.getAttribute('data-sil-id'))); return; }
+
+  const silP = e.target.closest('[data-sil-prog]');
+  if(silP){ silProgram(parseInt(silP.getAttribute('data-sil-prog'))); return; }
+
+  const ekleBtn = e.target.closest('[data-ekle]');
+  if(ekleBtn){ ekle(ekleBtn.getAttribute('data-ekle')); return; }
+
+  if(e.target.closest('#btnKaydet')){ programKaydet(); return; }
+});
+
+// ---------- İlk yükleme ----------
+gosterCiz();
+dropdownlariDoldur();
+
+// ---------- Service worker: ESKİ CACHE'İ TEMİZLE ----------
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+    regs.forEach(function(r){ r.unregister(); });
+  });
+}
+</script>
+</body>
+</html>
